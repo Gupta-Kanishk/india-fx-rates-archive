@@ -184,7 +184,7 @@ def download_bank_rates(source: Dict[str, Any], bank_dir: str, date: str) -> Non
 
     if source_type == 'pdf':
         print(f"Downloading {source['label']} PDF...")
-        headers = get_chrome_headers() if 'icici' in source.get('bank', '').lower() else None
+        headers = get_chrome_headers() if source.get('bank', '').lower() in {'icici', 'sbi'} else None
 
         if not download_file(source['url'], destination, headers):
             print(f"  Failed to download {source['label']} from {source['url']}")

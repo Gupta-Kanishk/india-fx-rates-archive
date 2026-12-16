@@ -204,6 +204,7 @@ DATABASE_URL="postgresql://..." python scripts/upload_to_neon.py
 ## Notes
 
 - HDFC and SBI are downloaded directly as PDFs.
+- SBI PDF requests use browser headers because its document endpoint rejects bare HTTP requests.
 - ICICI and IOB are converted from HTML to PDF when possible; HTML snapshots are saved as fallback.
 - SBI PDFs contain currency codes in `USD/INR` format — the parser extracts the foreign ISO code from the left side of the slash.
 - **31 currencies** are supported for SBI: AED, AUD, BDT, BHD, CAD, CHF, CNY, DKK, EUR, GBP, HKD, IDR, JPY, KES, KRW, KWD, LKR, MYR, NOK, NZD, OMR, PKR, QAR, RUB, SAR, SEK, SGD, THB, TRY, USD, ZAR.
