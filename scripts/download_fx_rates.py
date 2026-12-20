@@ -185,6 +185,15 @@ def get_chrome_headers() -> Dict[str, str]:
     }
 
 
+def get_sbi_headers() -> Dict[str, str]:
+    """Request SBI's PDF endpoint as a same-site PDF navigation."""
+    return {
+        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Accept': 'application/pdf,*/*',
+        'Referer': 'https://sbi.bank.in/',
+    }
+
+
 def download_sbi_archive(source: Dict[str, Any], bank_dir: str, current_date: str) -> bool:
     """Download the most recent SBI snapshot from the dated public archive."""
     archive_url = source.get('archiveUrl')
@@ -215,9 +224,10 @@ def download_bank_rates(source: Dict[str, Any], bank_dir: str, date: str) -> Non
 
     if source_type == 'pdf':
         print(f"Downloading {source['label']} PDF...")
-        headers = get_chrome_headers() if source.get('bank', '').lower() in {'icici', 'sbi'} else None
+        bank = source.get('bank', '').lower()
+        headers = get_sbi_headers() if bank == 'sbi' else get_chrome_headers() if bank == 'icici' else None
 
-        timeout = 30 if source.get('bank', '').lower() == 'sbi' else 120
+        timeout = 30 if bank == 'sbi' else 120
         if not download_file(source['url'], destination, headers, timeout=timeout):
             if source.get('bank', '').lower() == 'sbi':
                 if download_sbi_archive(source, bank_dir, date):
